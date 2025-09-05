@@ -12,7 +12,7 @@
 
         <div class="collapse navbar-collapse" id="navbarSupportedContent">
             <ul class="navbar-nav mr-auto ">
-                <li><a href="/home"><img class="w-50 " src="{% static 'image/pho.png' %}" alt=""></a></li>
+                <li><a href="/home"><img class="w-50 " src="{% static 'image/circle.png' %}" alt=""></a></li>
 
             </ul>
             <form class="form-inline my-2 my-lg-0">
@@ -54,6 +54,8 @@
                 <h3>{{ post.title }}</h3>
                 <p class="article-content">{{ post.content }}</p>
                 <br><br>
+                 <a href="{% url 'updatePost' post.id %}" class="btn btn-sm" style="background-color: #726983; color: #2f2d2d;">Edit</a>
+        <a href="{% url 'deletePost' post.id %}" class="btn btn-sm" style="background-color: #bb7b51; color: #484646;">Delete</a>
             </div>
         </article>
         {% endfor %}

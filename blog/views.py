@@ -4,6 +4,7 @@ from .import models
 from .models import Posts
 from django.contrib.auth.models import User
 from django.contrib.auth import authenticate, login, logout
+from django.shortcuts import get_object_or_404
 # Create your views here.
 # def test(request):
 #     #return HttpResponse("hii blob")
@@ -60,4 +61,20 @@ def myPost(request):
 def signout(request):
     logout(request)
     return redirect('/loginn')
+
+def updatePost(request, post_id):
+    post = get_object_or_404(Posts, id=post_id, author=request.user)
+    if request.method == 'POST':
+        post.title = request.POST.get('title')
+        post.content = request.POST.get('content')
+        post.save()
+        return redirect('/mypost')
+    return render(request, 'blog/updatepost.html', {'post': post})
+
+def deletePost(request, post_id):
+    post = get_object_or_404(Posts, id=post_id, author=request.user)
+    if request.method == 'POST':
+        post.delete()
+        return redirect('/mypost')
+    return render(request, 'blog/deletepost.html', {'post': post})
 

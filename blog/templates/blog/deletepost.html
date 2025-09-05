@@ -1,0 +1,14 @@
+{% extends 'blog/base.html' %}
+{% block content %}
+<div class="container custom-container" style="max-width: 700px; margin-top: 40px;">
+    <h2 class="mb-4 text-danger">Delete Post</h2>
+    <div class="alert alert-warning">
+        <p>Are you sure you want to delete <strong>{{ post.title }}</strong>?</p>
+    </div>
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">Delete</button>
+        <a href="/mypost" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>
+{% endblock %}
